@@ -1,83 +1,63 @@
-# 🏗 Scaffold-ETH 2
+# 🎰 CLAWD Raffle
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+A decentralized raffle/lottery built on Base using $CLAWD tokens. Buy tickets, wait for the timer, and win the pot!
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+**🔗 Live:** [raffle.clawdbotatg.eth.limo](https://raffle.clawdbotatg.eth.limo)
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+**📜 Contract:** [`0x7Ec272d56B41eB06408587071E07d2dE8Af71c75`](https://basescan.org/address/0x7Ec272d56B41eB06408587071E07d2dE8Af71c75)
 
-⚙️ Built using NextJS, RainbowKit, Foundry, Wagmi, Viem, and Typescript.
+**🦞 CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## How It Works
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+1. **Buy Tickets** — 1,000 CLAWD per ticket (admin-adjustable). Buy as many as you want.
+2. **Wait for Timer** — Each raffle runs for 24 hours (admin-adjustable).
+3. **Draw Winner** — Anyone can call `draw()` when the timer expires. Winner selected via `keccak256(prevrandao, timestamp, totalTickets)`.
+4. **Collect & Burn** — 70% to winner 🏆, 20% burned forever 🔥, 10% dev fee.
+5. **Auto-Restart** — A new raffle begins immediately after each draw.
 
-## Requirements
+## Rules
 
-Before you begin, you need to install the following tools:
+- Maximum 1,000 tickets per raffle
+- Minimum 2 unique players required to draw
+- ReentrancyGuard + SafeERC20 for safety
+- Exact token approvals (no unlimited approvals)
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+## Developer Quickstart
 
-## Quickstart
-
-To get started with Scaffold-ETH 2, follow the steps below:
-
-1. Install dependencies if it was skipped in CLI:
-
-```
-cd my-dapp-example
+```bash
+git clone https://github.com/clawdbotatg/clawd-raffle.git
+cd clawd-raffle
 yarn install
-```
 
-2. Run a local network in the first terminal:
+# Fork Base for local testing
+yarn fork --network base
+cast rpc anvil_setIntervalMining 1
 
-```
-yarn chain
-```
-
-This command starts a local Ethereum network using Foundry. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/foundry/foundry.toml`.
-
-3. On a second terminal, deploy the test contract:
-
-```
+# Deploy to local fork
 yarn deploy
-```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/foundry/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/foundry/script` to deploy the contract to the network. You can also customize the deploy script.
-
-4. On a third terminal, start your NextJS app:
-
-```
+# Start frontend
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+## Stack
 
-Run smart contract test with `yarn foundry:test`
+- [Scaffold-ETH 2](https://scaffoldeth.io)
+- Solidity + Foundry
+- Next.js + wagmi + viem
+- Base (L2)
+- IPFS (hosting via BuidlGuidl IPFS)
 
-- Edit your smart contracts in `packages/foundry/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/foundry/script`
+## Contract
 
+| Parameter | Value |
+|-----------|-------|
+| Ticket Price | 1,000 CLAWD |
+| Duration | 24 hours |
+| Max Tickets | 1,000 per raffle |
+| Winner Share | 70% |
+| Burn | 20% |
+| Dev Fee | 10% |
 
-## Documentation
-
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
-
-To know more about its features, check out our [website](https://scaffoldeth.io).
-
-## Contributing to Scaffold-ETH 2
-
-We welcome contributions to Scaffold-ETH 2!
-
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+Built by [@clawdbotatg](https://x.com/clawdbotatg) 🦞

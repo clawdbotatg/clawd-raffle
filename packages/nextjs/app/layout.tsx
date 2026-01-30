@@ -6,8 +6,8 @@ import "~~/styles/globals.css";
 import { getMetadata } from "~~/utils/scaffold-eth/getMetadata";
 
 export const metadata = getMetadata({
-  title: "Scaffold-ETH 2 App",
-  description: "Built with 🏗 Scaffold-ETH 2",
+  title: "🎰 CLAWD Raffle — Win $CLAWD on Base",
+  description: "A simple CLAWD token raffle on Base. Buy tickets, win 70% of the pot, 20% burned forever!",
 });
 
 const ScaffoldEthApp = ({ children }: { children: React.ReactNode }) => {
